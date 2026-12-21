@@ -62,13 +62,15 @@ class TimerNotificationBuilder {
 
         final List<Action> actions = new ArrayList<>(2);
         final CharSequence stateText;
-        final CharSequence contentText =
-                DateUtils.formatElapsedTime(remainingTime / DateUtils.SECOND_IN_MILLIS);
+        final long displaySeconds = remainingTime > 0
+                ? (remainingTime + SECOND_IN_MILLIS - 1) / SECOND_IN_MILLIS
+                : 0;
+        final String contentText = DateUtils.formatElapsedTime(displaySeconds);
 
         if (count == 1) {
             if (running) {
                 // Single timer is running.
-                if (TextUtils.isEmpty(timer.getLabel())) {
+                if (TextUtils.isEmpty(timer.getLabel()) || timer.getLabel().trim().isEmpty()) {
                     stateText = res.getString(R.string.timer_notification_label);
                 } else {
                     stateText = timer.getLabel();
@@ -145,17 +147,18 @@ class TimerNotificationBuilder {
                         .setAutoCancel(false)
                         .setContentTitle(stateText)
                         .setContentText(running ? null : contentText)
+                        .setShortCriticalText(running ? null : contentText)
                         .setContentIntent(pendingShowApp)
                         .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                         .setCategory(NotificationCompat.CATEGORY_ALARM)
                         .setSmallIcon(R.drawable.stat_notify_timer)
                         .setSortKey(nm.getTimerNotificationSortKey())
                         .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-                        .setColor(ThemeUtils.resolveColor(context, R.attr.colorSurface))
+                        .setColor(ThemeUtils.resolveColor(context, R.attr.colorPrimary))
                         .setGroup(nm.getTimerNotificationGroupKey())
                         .setWhen(base)
                         .setUsesChronometer(running)
-                        .setChronometerCountDown(true)
+                        .setChronometerCountDown(running)
                         .setRequestPromotedOngoing(true);
 
         for (Action action : actions) {
@@ -179,7 +182,7 @@ class TimerNotificationBuilder {
         final List<Action> actions = new ArrayList<>(2);
         if (count == 1) {
             final String label = timer.getLabel();
-            if (TextUtils.isEmpty(label)) {
+            if (TextUtils.isEmpty(label) || label.trim().isEmpty()) {
                 stateText = context.getString(R.string.timer_times_up);
             } else {
                 stateText = label;
@@ -223,7 +226,7 @@ class TimerNotificationBuilder {
                         .setDefaults(Notification.DEFAULT_LIGHTS)
                         .setSmallIcon(R.drawable.stat_notify_timer)
                         .setFullScreenIntent(pendingFullScreen, true)
-                        .setColor(ThemeUtils.resolveColor(context, R.attr.colorSurface));
+                        .setColor(ThemeUtils.resolveColor(context, R.attr.colorPrimary));
 
         for (Action action : actions) {
             notification.addAction(action);
@@ -246,7 +249,7 @@ class TimerNotificationBuilder {
         final CharSequence stateText;
         if (count == 1) {
             // Single timer is missed.
-            if (TextUtils.isEmpty(timer.getLabel())) {
+            if (TextUtils.isEmpty(timer.getLabel()) || timer.getLabel().trim().isEmpty()) {
                 stateText = res.getString(R.string.missed_timer_notification_label);
             } else {
                 stateText = res.getString(R.string.missed_named_timer_notification_label,
@@ -293,7 +296,7 @@ class TimerNotificationBuilder {
                         .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                         .setSortKey(nm.getTimerNotificationMissedSortKey())
                         .addAction(action)
-                        .setColor(ThemeUtils.resolveColor(context, R.attr.colorSurface))
+                        .setColor(ThemeUtils.resolveColor(context, R.attr.colorPrimary))
                         .setGroup(nm.getTimerNotificationGroupKey());
 
         NotificationUtils.createChannel(context, TIMER_MODEL_NOTIFICATION_CHANNEL_ID);

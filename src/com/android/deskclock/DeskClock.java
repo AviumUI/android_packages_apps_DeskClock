@@ -244,14 +244,18 @@ public class DeskClock extends BaseActivity
         // Apply edge-to-edge system bar insets to app bar and bottom navigation.
         final View rootView = findViewById(R.id.desk_clock_root);
         final View appBar = findViewById(R.id.app_bar);
+        final View contentView = findViewById(R.id.content);
         if (rootView != null && appBar != null && mBottomNavigation != null) {
             ViewCompat.setOnApplyWindowInsetsListener(rootView, (v, windowInsets) -> {
                 final Insets bars = windowInsets.getInsets(
                         WindowInsetsCompat.Type.systemBars()
                                 | WindowInsetsCompat.Type.displayCutout());
                 appBar.setPadding(bars.left, bars.top, bars.right, 0);
+                if (contentView != null) {
+                    contentView.setPadding(bars.left, 0, bars.right, 0);
+                }
                 mBottomNavigation.setPadding(bars.left, 0, bars.right, bars.bottom);
-                return windowInsets;
+                return WindowInsetsCompat.CONSUMED;
             });
         }
     }

@@ -19,7 +19,6 @@ package com.android.deskclock.data;
 import static com.android.deskclock.NotificationUtils.STOPWATCH_NOTIFICATION_CHANNEL_ID;
 
 import android.app.Notification;
-import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
@@ -140,10 +139,10 @@ class StopwatchNotificationBuilder {
                         .setSubText(running ? null : res.getText(R.string.swn_paused))
                         .setContentIntent(pendingShowApp)
                         .setAutoCancel(stopwatch.isPaused())
-                        .setPriority(NotificationManager.IMPORTANCE_DEFAULT)
+                        .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                         .setCategory(NotificationCompat.CATEGORY_STOPWATCH)
                         .setSmallIcon(R.drawable.stat_notify_stopwatch)
-                        .setColor(ThemeUtils.resolveColor(context, R.attr.colorSurface))
+                        .setColor(ThemeUtils.resolveColor(context, R.attr.colorPrimary))
                         .setGroup(nm.getStopwatchNotificationGroupKey());
 
         for (Action action : actions) {

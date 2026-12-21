@@ -58,7 +58,9 @@ public class ToolbarBaseActivity extends FragmentActivity {
                     ),
                     BlendMode.SRC_ATOP
             );
-            toolbar.getNavigationIcon().setColorFilter(filter);
+            if (toolbar.getNavigationIcon() != null) {
+                toolbar.getNavigationIcon().setColorFilter(filter);
+            }
         }
     }
 

@@ -20,6 +20,7 @@
     android:id="@+id/saver_container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:theme="@style/Theme.DeskClock.Screensaver"
     android:background="@color/black">
 
     <!--  Extra layout to let the clock float in the window -->
