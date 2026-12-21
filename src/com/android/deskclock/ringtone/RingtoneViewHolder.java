@@ -33,6 +33,7 @@ import androidx.core.content.ContextCompat;
 import com.android.deskclock.AnimatorUtils;
 import com.android.deskclock.ItemAdapter;
 import com.android.deskclock.R;
+import com.android.deskclock.ThemeUtils;
 import com.android.deskclock.Utils;
 import com.google.android.material.button.MaterialButton;
 
@@ -84,8 +85,10 @@ final class RingtoneViewHolder extends ItemAdapter.ItemViewHolder<RingtoneHolder
 
         mSelectedView.setVisibility(itemHolder.isSelected() ? VISIBLE : GONE);
 
-        final int bgColorId = itemHolder.isSelected() ? R.color.white_08p : R.color.transparent;
-        itemView.setBackgroundColor(ContextCompat.getColor(itemView.getContext(), bgColorId));
+        final int bgColor = itemHolder.isSelected()
+                ? ThemeUtils.resolveColor(itemView.getContext(), R.attr.colorSecondaryContainer)
+                : ContextCompat.getColor(itemView.getContext(), R.color.transparent);
+        itemView.setBackgroundColor(bgColor);
 
         if (itemViewType == VIEW_TYPE_CUSTOM_SOUND) {
             mMenuView.setVisibility(VISIBLE);

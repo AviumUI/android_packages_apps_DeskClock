@@ -219,8 +219,10 @@ public class AlarmActivity extends BaseActivity
         mDismissButton.setOnClickListener(this);
 
         mAlarmAnimator = AnimatorUtils.getScaleAnimator(mAlarmButton, 1.0f, 0.0f);
-        mSnoozeAnimator = getButtonAnimator(mSnoozeButton, Color.WHITE);
-        mDismissAnimator = getButtonAnimator(mDismissButton, mCurrentHourColor);
+        final int snoozeTint = ThemeUtils.resolveColor(this, R.attr.colorOnSecondaryContainer);
+        final int dismissTint = ThemeUtils.resolveColor(this, R.attr.colorOnPrimary);
+        mSnoozeAnimator = getButtonAnimator(mSnoozeButton, snoozeTint);
+        mDismissAnimator = getButtonAnimator(mDismissButton, dismissTint);
         mPulseAnimator = ObjectAnimator.ofPropertyValuesHolder(pulseView,
                 PropertyValuesHolder.ofFloat(CircleView.RADIUS, 0.0f, pulseView.getRadius()),
                 PropertyValuesHolder.ofObject(CircleView.FILL_COLOR, AnimatorUtils.ARGB_EVALUATOR,
@@ -492,8 +494,9 @@ public class AlarmActivity extends BaseActivity
         final String accessibilityText = getResources().getQuantityString(
                 R.plurals.alarm_alert_snooze_set, snoozeMinutes, snoozeMinutes);
 
+        final int revealColor = ThemeUtils.resolveColor(this, R.attr.colorPrimaryContainer);
         getAlertAnimator(mSnoozeButton, R.string.alarm_alert_snoozed_text, infoText,
-                accessibilityText, Color.DKGRAY, mCurrentHourColor).start();
+                accessibilityText, revealColor, revealColor).start();
 
         AlarmStateManager.setSnoozeState(this, mAlarmInstance, false /* showToast */);
 
@@ -512,9 +515,10 @@ public class AlarmActivity extends BaseActivity
 
         setAnimatedFractions(0.0f /* snoozeFraction */, 1.0f /* dismissFraction */);
 
+        final int revealColor = ThemeUtils.resolveColor(this, R.attr.colorPrimaryContainer);
         getAlertAnimator(mDismissButton, R.string.alarm_alert_off_text, null /* infoText */,
                 getString(R.string.alarm_alert_off_text) /* accessibilityText */,
-                Color.DKGRAY, mCurrentHourColor).start();
+                revealColor, revealColor).start();
 
         AlarmStateManager.deleteInstanceAndUpdateParent(this, mAlarmInstance);
 
@@ -564,7 +568,8 @@ public class AlarmActivity extends BaseActivity
                 PropertyValuesHolder.ofInt(AnimatorUtils.DRAWABLE_ALPHA,
                         BUTTON_DRAWABLE_ALPHA_DEFAULT, 255),
                 PropertyValuesHolder.ofObject(AnimatorUtils.DRAWABLE_TINT,
-                        AnimatorUtils.ARGB_EVALUATOR, Color.WHITE, tintColor));
+                        AnimatorUtils.ARGB_EVALUATOR,
+                        ThemeUtils.resolveColor(this, R.attr.colorOnSurfaceVariant), tintColor));
     }
 
     private ValueAnimator getAlarmBounceAnimator(float translationX, final int hintResId) {

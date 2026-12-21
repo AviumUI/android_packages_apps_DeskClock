@@ -1,39 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-     SPDX-FileCopyrightText: 2022 The LineageOS Project
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-  <group>
-    <clip-path
-        android:pathData="M0,0h108v108h-108z"/>
+    <!-- Subtle outer tonal dial ring -->
     <path
-        android:pathData="M54,79L54,54"
-        android:strokeWidth="2"
-        android:fillColor="#00000000"
-        android:strokeColor="#FFD250"
-        android:strokeLineCap="round"/>
+        android:pathData="M54,24A30,30 0,1 1,54 84A30,30 0,1 1,54 24Z"
+        android:fillColor="#B8CEFF" />
+    <!-- Crisp inner clock face -->
     <path
-        android:pathData="M54,54m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0"
-        android:fillColor="#F09F38"/>
+        android:pathData="M54,28A26,26 0,1 1,54 80A26,26 0,1 1,54 28Z"
+        android:fillColor="#FFFFFF" />
+    <!-- Subtle 12, 3, 6, 9 hour ticks -->
     <path
-        android:pathData="M28.54,28.54m-72,0a72,72 0,1 1,144 0a72,72 0,1 1,-144 0"
-        android:fillAlpha="0.6">
-      <aapt:attr name="android:fillColor">
-        <gradient
-            android:gradientRadius="72"
-            android:centerX="28.54"
-            android:centerY="28.54"
-            android:type="radial">
-          <item android:offset="0" android:color="#19FFFFFF"/>
-          <item android:offset="1" android:color="#00FFFFFF"/>
-        </gradient>
-      </aapt:attr>
-    </path>
-  </group>
+        android:pathData="M52.8,31.5H55.2V35H52.8V31.5ZM52.8,73H55.2V76.5H52.8V73ZM31.5,52.8H35V55.2H31.5V52.8ZM73,52.8H76.5V55.2H73V52.8Z"
+        android:fillColor="#94B0F5" />
+    <!-- Minute hand (pointing ~2 o'clock) -->
+    <path
+        android:pathData="M54,54L69,43"
+        android:strokeWidth="4.2"
+        android:strokeColor="#1A56DB"
+        android:strokeLineCap="round" />
+    <!-- Hour hand (pointing ~10 o'clock) -->
+    <path
+        android:pathData="M54,54L41.5,45"
+        android:strokeWidth="4.6"
+        android:strokeColor="#16347A"
+        android:strokeLineCap="round" />
+    <!-- Second accent hand -->
+    <path
+        android:pathData="M54,54L54,71"
+        android:strokeWidth="2.2"
+        android:strokeColor="#E5484D"
+        android:strokeLineCap="round" />
+    <!-- Center hub -->
+    <path
+        android:pathData="M54,50A4,4 0,1 1,54 58A4,4 0,1 1,54 50Z"
+        android:fillColor="#1A56DB" />
+    <path
+        android:pathData="M54,52.2A1.8,1.8 0,1 1,54 55.8A1.8,1.8 0,1 1,54 52.2Z"
+        android:fillColor="#FFFFFF" />
 </vector>

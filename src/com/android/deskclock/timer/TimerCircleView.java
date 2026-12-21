@@ -64,7 +64,7 @@ public final class TimerCircleView extends View {
         mDotRadius = mStrokeSize / 2;
 
         mRemainderColor = ThemeUtils.resolveColor(context, R.attr.colorPrimary);
-        mCompletedColor = ThemeUtils.resolveColor(context, android.R.attr.colorBackground);
+        mCompletedColor = ThemeUtils.resolveColor(context, R.attr.colorSurfaceContainerHighest);
 
         mPaint.setAntiAlias(true);
         mPaint.setStyle(Paint.Style.STROKE);

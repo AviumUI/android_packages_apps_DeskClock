@@ -241,6 +241,7 @@
 
         <activity
             android:name=".ScreensaverActivity"
+            android:theme="@style/Theme.DeskClock.Screensaver"
             android:excludeFromRecents="true"
             android:resizeableActivity="false"
             android:taskAffinity="" />

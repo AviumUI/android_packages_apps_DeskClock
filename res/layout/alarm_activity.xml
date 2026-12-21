@@ -21,6 +21,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
     android:fitsSystemWindows="true"
     android:layoutDirection="ltr">
 
@@ -40,7 +41,7 @@
             android:gravity="center"
             android:includeFontPadding="false"
             android:singleLine="true"
-            android:textSize="@dimen/big_font_size"
+            android:textSize="72sp"
             app:layout_row="0"
             app:layout_column="0"
             app:layout_columnSpan="3"
@@ -52,9 +53,11 @@
             style="@style/body"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:gravity="center"
             android:singleLine="true"
-            android:textSize="20sp"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="22sp"
             app:layout_row="1"
             app:layout_column="0"
             app:layout_columnSpan="3"
@@ -70,7 +73,7 @@
             app:layout_column="0"
             app:layout_columnSpan="3"
             app:layout_gravity="fill"
-            app:fillColor="@android:color/white"
+            app:fillColor="?attr/colorPrimaryContainer"
             app:radius="@dimen/alarm_lockscreen_pulse_radius" />
 
         <ImageView
@@ -83,7 +86,8 @@
             app:layout_column="0"
             app:layout_columnWeight="1"
             app:layout_gravity="center"
-            app:backgroundTint="?attr/colorAccent"
+            app:backgroundTint="?attr/colorSecondaryContainer"
+            app:tint="?attr/colorOnSecondaryContainer"
             app:srcCompat="@drawable/ic_snooze" />
 
         <ImageView
@@ -96,6 +100,8 @@
             app:layout_column="2"
             app:layout_columnWeight="1"
             app:layout_gravity="center"
+            app:backgroundTint="?attr/colorPrimary"
+            app:tint="?attr/colorOnPrimary"
             app:srcCompat="@drawable/ic_dismiss" />
 
         <ImageView
@@ -112,6 +118,7 @@
             app:layout_column="1"
             app:layout_columnWeight="1"
             app:layout_gravity="center"
+            app:tint="?attr/colorPrimary"
             app:srcCompat="@drawable/ic_fab_alarm" />
 
         <TextView
@@ -119,7 +126,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/alarm_lockscreen_bottom_margin"
-            android:textColor="@android:color/white"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="@dimen/bottom_text_size"
             android:visibility="gone"
             app:layout_row="2"
@@ -144,7 +152,7 @@
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:textAppearance="@style/alarm_lockscreen_thin"
-            android:textColor="@android:color/white" />
+            android:textColor="?attr/colorOnPrimaryContainer" />
 
         <TextView
             android:id="@+id/alert_info"
@@ -152,7 +160,7 @@
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:textAppearance="@style/alarm_lockscreen_thin"
-            android:textColor="@android:color/white"
+            android:textColor="?attr/colorOnPrimaryContainer"
             android:textStyle="bold"
             android:visibility="gone" />
 

@@ -42,7 +42,8 @@
         android:gravity="center_horizontal"
         android:paddingBottom="@dimen/fab_height"
         android:text="@string/no_alarms"
-        android:textColor="@color/no_alarms"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:alpha="0.72"
         android:visibility="gone" />
 
 </FrameLayout>

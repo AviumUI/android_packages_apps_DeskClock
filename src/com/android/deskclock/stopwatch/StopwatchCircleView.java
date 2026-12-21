@@ -74,8 +74,8 @@ public final class StopwatchCircleView extends View {
         mDotRadius = mStrokeSize / 2;
 
         mCompletedColor = ThemeUtils.resolveColor(context, R.attr.colorPrimary);
-        mCircleColor = ThemeUtils.resolveColor(context, R.attr.colorSurfaceVariant);
-        mMarkerColor = Color.WHITE;
+        mCircleColor = ThemeUtils.resolveColor(context, R.attr.colorSurfaceContainerHighest);
+        mMarkerColor = ThemeUtils.resolveColor(context, R.attr.colorTertiary);
 
         mPaint.setAntiAlias(true);
         mPaint.setStyle(Paint.Style.STROKE);

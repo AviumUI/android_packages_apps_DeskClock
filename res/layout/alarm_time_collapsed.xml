@@ -64,7 +64,7 @@
         app:layout_constraintEnd_toEndOf="@id/end_guide_extreme_thin"
         app:layout_constraintTop_toTopOf="parent"
         app:icon="@drawable/ic_caret_down"
-        app:iconTint="@null" />
+        app:iconTint="?attr/colorOnSurfaceVariant" />
 
     <com.google.android.material.materialswitch.MaterialSwitch
         android:id="@+id/onoff"

@@ -111,21 +111,22 @@
         app:layout_constraintStart_toEndOf="@id/circle_container"
         app:layout_constraintEnd_toEndOf="@id/add_one_min"/>
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/add_one_min"
+        style="@style/Widget.Material3Expressive.Button.TonalButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:contentDescription="@string/timer_plus_one"
         android:maxLines="1"
-        android:padding="24dp"
+        android:padding="22dp"
         android:text="@string/timer_add_minute"
+        android:textColor="?attr/colorOnTertiaryContainer"
         android:textSize="20sp"
         android:fontFamily="sans-serif-medium"
-        app:backgroundTint="?attr/colorTertiary"
-        app:tint="?attr/colorOnTertiaryContainer"
+        app:backgroundTint="?attr/colorTertiaryContainer"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toTopOf="@id/space_after_add_one_min"
-        app:materialSizeOverlay="@style/SizeOverlay.Material3Expressive.Button.Medium"/>
+        app:materialSizeOverlay="@style/SizeOverlay.Material3Expressive.Button.Medium" />
 
     <Space
         android:id="@+id/space_after_add_one_min"
@@ -136,6 +137,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/play_pause"
+        style="@style/Widget.Material3Expressive.Button"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:contentDescription="@string/timer_start"
